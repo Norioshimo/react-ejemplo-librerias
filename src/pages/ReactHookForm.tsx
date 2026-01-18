@@ -30,7 +30,7 @@ export const ReactHookForm = () => {
 
   console.log(errors);
 
-  const onSubmit = handleSubmit((data) => {
+  const onSubmit = handleSubmit((data: FormData) => {
     console.log(`Enviando formulario`);
     console.log(data);
 
