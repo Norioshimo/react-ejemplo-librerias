@@ -1,5 +1,5 @@
-import { ReactHookForm, YupForm } from "./pages";
-
+import { ReactHookForm, YupForm, ZodForm } from "./pages";
+ 
 export const ReactEjemploLibrerias = () => {
   return (
     <>
@@ -7,6 +7,9 @@ export const ReactEjemploLibrerias = () => {
       <hr/>
       <YupForm/>
       <hr/>
+      <ZodForm/>
+      <hr/>
+
 
     </>
   );
