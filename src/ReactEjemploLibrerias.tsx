@@ -1,19 +1,25 @@
- 
-import { FormikForm, ReactHookForm, YupForm, ZodForm } from "./pages";
- 
+import { SimpleTable } from "./components/SimpleTable";
+import {
+  FormikForm,
+  ReactHookForm,
+  SimpleTablePage,
+  YupForm,
+  ZodForm,
+} from "./pages";
+
 export const ReactEjemploLibrerias = () => {
   return (
     <>
-      <ReactHookForm />
+      {/* <ReactHookForm />
       <hr/>
       <YupForm/>
       <hr/>
       <ZodForm/>
       <hr/>
       <FormikForm/>
-      <hr/>
+      <hr/> */}
 
-
+      <SimpleTablePage />
     </>
   );
 };

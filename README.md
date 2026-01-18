@@ -10,7 +10,20 @@ Se utilizan principalmente:
 - **Zustand**: Para manejo de estado global en React. https://www.npmjs.com/package/zustand
 - **React**: Librería principal de la interfaz de usuario.
 - **Formik**: Alternativa para manejar formularios. https://formik.org/
+- **Tanstack**: Herramientas para manejar datos y estado de forma eficiente en el frontend. https://tanstack.com/
 
+
+## TanStack
+Un conjunto de librerías para manejar estado, datos remotos y lógica compleja en aplicaciones frontend, especialmente en React (aunque no se limita a React).
+
+Ejemplos de lo que incluye
+- TanStack Query: manejo de datos de APIs (fetching, cache, reintentos, sincronización).
+- TanStack Table: tablas avanzadas sin UI acoplada.
+- TanStack Router: enrutamiento tipado.
+- TanStack Store: estado global simple y performante.
+
+### Diferencia clave frente a otras librerías
+TanStack no se enfoca en UI, sino en la lógica y el manejo de datos, dejando el diseño y los componentes a tu framework o librería (React, Vue, etc.).
 
 ## Comparativa: React Hook Form vs Formik
 
@@ -121,3 +134,5 @@ Formularios grandes           | Muy recomendable     | Menos recomendable
 - Para proyectos pequeños, prototipos o si quieres simplicidad → usar Formik.
 
 
+### MOCKS
+- https://www.mockaroo.com/
