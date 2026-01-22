@@ -1,4 +1,4 @@
-import { SimpleTable } from "./components/SimpleTable";
+ 
 import {
   FormikForm,
   ReactHookForm,
@@ -10,14 +10,14 @@ import {
 export const ReactEjemploLibrerias = () => {
   return (
     <>
-      {/* <ReactHookForm />
+      <ReactHookForm />
       <hr/>
       <YupForm/>
       <hr/>
       <ZodForm/>
       <hr/>
       <FormikForm/>
-      <hr/> */}
+      <hr/>
 
       <SimpleTablePage />
     </>
