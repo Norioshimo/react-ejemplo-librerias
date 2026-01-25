@@ -11,6 +11,9 @@ Se utilizan principalmente:
 - **React**: Librería principal de la interfaz de usuario.
 - **Formik**: Alternativa para manejar formularios. https://formik.org/
 - **Tanstack**: Herramientas para manejar datos y estado de forma eficiente en el frontend. https://tanstack.com/
+- **React-Router**: librería de enrutamiento para aplicaciones. https://reactrouter.com/start/declarative/installation
+- **Tailwind**: Framework de CSS basado en utilidades que permite construir interfaces directamente desde el markup (JSX/HTML) sin escribir CSS tradicional ni archivos .css personalizados para cada componente.
+- **shadcn/ui**: Colección de componentes UI para React diseñada para aplicaciones modernas. No es una librería tradicional que se instala y se usa “en caja negra”, sino un sistema de generación de componentes que copia el código a tu proyecto, dándote control total. https://ui.shadcn.com/
 
 
 ## TanStack
