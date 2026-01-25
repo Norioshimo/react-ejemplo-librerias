@@ -1,15 +1,24 @@
 import { createHashRouter, Navigate } from "react-router-dom";
 import { FormikForm, Home, ReactHookForm, SimpleTablePage, YupForm, ZodForm } from "./pages";
+import { AdminLayout } from "./layouts/adminLayout";
 
 export const appRouter = createHashRouter([
   {
     path: "/",
-    element: <Home />,
+    element:(
+      <AdminLayout/>
+    ),
+    children:[
+      {path:"home",element: <Home />}
+    ]
   },
 
   // Rutas para los formularios
   {
     path: "/formulario",
+    element:(
+      <AdminLayout/>
+    ),
     children: [
       { path: "formik-form", element: <FormikForm /> },
       { path: "react-hook-form", element: <ReactHookForm /> },
@@ -21,6 +30,9 @@ export const appRouter = createHashRouter([
   // Data table
   {
     path:"datatable",
+    element:(
+      <AdminLayout/>
+    ),
     children:[
       {path:"simple-table",element:<SimpleTablePage/>}
     ]
