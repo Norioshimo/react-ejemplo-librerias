@@ -1,6 +1,11 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Formik, Form, Field, ErrorMessage } from "formik";
 import { z } from "zod";
+
+import { Button } from "@/components/ui/button"; 
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Label } from "@/components/ui/label";
 
 // -------------------
 // Esquema Zod
@@ -66,98 +71,192 @@ export const FormikForm = () => {
     return errors;
   };
   return (
-    <Formik
-      initialValues={initialValues}
-      validate={validate}
-      onSubmit={(values, { resetForm }) => {
-        console.log("Datos validados:", values);
-        alert("Enviando datos");
-        resetForm();
-        setPreview(null);
-      }}
-    >
-      {({ setFieldValue, values }) => (
-        <Form>
-          <h1>Formulario con Formik + Zod</h1>
-          <hr />
+    <>
+      <div className="flex items-center justify-center min-h-screen bg-gray-50 p-4">
+        <Card className="w-full max-w-lg p-6">
+          <CardHeader>
+            <CardTitle>
+              <h1>Formulario con Formik + Zod</h1>{" "}
+            </CardTitle>
+          </CardHeader>
 
-          <label>Nombre</label>
-          <Field name="nombre" placeholder="Nombre" />
-          <ErrorMessage name="nombre" component="span" />
-
-          <label>Correo</label>
-          <Field name="correo" type="email" placeholder="Correo" />
-          <ErrorMessage name="correo" component="span" />
-
-          <label>Password</label>
-          <Field name="password" type="password" placeholder="Password" />
-          <ErrorMessage name="password" component="span" />
-
-          <label>Confirmar Password</label>
-          <Field
-            name="confirmarPassword"
-            type="password"
-            placeholder="Confirmar Password"
-          />
-          <ErrorMessage name="confirmarPassword" component="span" />
-
-          <label>Fecha de nacimiento</label>
-          <Field name="fechaNacimiento" type="date" />
-          <ErrorMessage name="fechaNacimiento" component="span" />
-
-          <label>País</label>
-          <Field as="select" name="pais">
-            <option value="mx">México</option>
-            <option value="co">Colombia</option>
-            <option value="ar">Argentina</option>
-          </Field>
-
-          {values.pais === "ar" && (
-            <>
-              <label>Provincia</label>
-              <Field name="provincia" placeholder="Provincia" />
-              <ErrorMessage name="provincia" component="span" />
-            </>
-          )}
-
-          <label>Foto de perfil</label>
-          <input
-            type="file"
-            accept="image/*"
-            onChange={(e) => {
-              const file = e.target.files?.[0];
-              setFieldValue("fotoDelUsuario", file);
-              if (file) {
-                const reader = new FileReader();
-                reader.onload = () => setPreview(reader.result as string);
-                reader.readAsDataURL(file);
-              } else {
+          <CardContent>
+            <Formik
+              initialValues={initialValues}
+              validate={validate}
+              onSubmit={(values, { resetForm }) => {
+                console.log("Datos validados:", values);
+                alert("Enviando datos");
+                resetForm();
                 setPreview(null);
-              }
-            }}
-          />
-          {preview && (
-            <img
-              src={preview}
-              alt="preview"
-              style={{ width: 150, marginTop: 10 }}
-            />
-          )}
+              }}
+            >
+              {({ setFieldValue, values }) => (
+                <Form className="flex flex-col gap-4">
+                  <div className="flex-1 flex flex-col">
+                    <Label htmlFor="nombre">Nombre</Label>
+                    <Field name="nombre" placeholder="Nombre" id="nombre" />
+                    <ErrorMessage
+                      name="nombre"
+                      component="span"
+                      className="text-red-500 text-sm mt-1"
+                    />
+                  </div>
 
-          <label>
-            <Field type="checkbox" name="terminos" /> Aceptar términos y
-            condiciones
-          </label>
-          <ErrorMessage name="terminos" component="span" />
+                  <div className="flex-1 flex flex-col">
+                    <Label htmlFor="correo">Correo</Label>
+                    <Field
+                      name="correo"
+                      type="email"
+                      placeholder="Correo"
+                      id="correo"
+                    />
+                    <ErrorMessage
+                      name="correo"
+                      component="span"
+                      className="text-red-500 text-sm mt-1"
+                    />
+                  </div>
 
-          <button type="submit" style={{ display: "block", marginTop: 20 }}>
-            Enviar
-          </button>
+                  <div className="flex-1 flex flex-col">
+                    <Label htmlFor="password">Password</Label>
+                    <Field
+                      name="password"
+                      type="password"
+                      placeholder="Password"
+                      id="password"
+                    />
+                    <ErrorMessage
+                      name="password"
+                      component="span"
+                      className="text-red-500 text-sm mt-1"
+                    />
+                  </div>
 
-          <hr />
-          <pre>{JSON.stringify(values, null, 2)}</pre>
-        </Form>
-      )}
-    </Formik>
+                  <div className="flex-1 flex flex-col">
+                    <Label htmlFor="confirm-password">Confirmar Password</Label>
+                    <Field
+                      name="confirmarPassword"
+                      type="password"
+                      placeholder="Confirmar Password"
+                      id="confirm-password"
+                    />
+                    <ErrorMessage
+                      name="confirmarPassword"
+                      component="span"
+                      className="text-red-500 text-sm mt-1"
+                    />
+                  </div>
+
+                  <div className="flex-1 flex flex-col">
+                    <Label htmlFor="fecha-nacimiento">
+                      Fecha de nacimiento
+                    </Label>
+                    <Field
+                      name="fechaNacimiento"
+                      type="date"
+                      id="fecha-nacimiento"
+                    />
+                    <ErrorMessage
+                      name="fechaNacimiento"
+                      component="span"
+                      className="text-red-500 text-sm mt-1"
+                    />
+                  </div>
+
+                  <div className="flex-1 flex flex-col">
+                    <Label htmlFor="pais">País</Label>
+                    <Field as="select" name="pais" id="pais">
+                      <option value="mx">México</option>
+                      <option value="co">Colombia</option>
+                      <option value="ar">Argentina</option>
+                    </Field>
+                  </div>
+
+                  <div className="flex-1 flex flex-col">
+                    {values.pais === "ar" && (
+                      <>
+                        <Label htmlFor="provincia">Provincia</Label>
+                        <Field
+                          name="provincia"
+                          placeholder="Provincia"
+                          id="provincia"
+                        />
+                        <ErrorMessage
+                          name="provincia"
+                          component="span"
+                          className="text-red-500 text-sm mt-1"
+                        />
+                      </>
+                    )}
+                  </div>
+
+                  <div className="flex-1 flex flex-col">
+                    <Label htmlFor="foto-perfil">Foto de perfil</Label>
+                    <input
+                      id="foto-perfil"
+                      type="file"
+                      accept="image/*"
+                      onChange={(e) => {
+                        const file = e.target.files?.[0];
+                        setFieldValue("fotoDelUsuario", file);
+                        if (file) {
+                          const reader = new FileReader();
+                          reader.onload = () =>
+                            setPreview(reader.result as string);
+                          reader.readAsDataURL(file);
+                        } else {
+                          setPreview(null);
+                        }
+                      }}
+                    />
+                  </div>
+
+                  <div className="flex-1 flex flex-col">
+                    {preview && (
+                      <img
+                        src={preview}
+                        alt="preview"
+                        style={{ width: 150, marginTop: 10 }}
+                      />
+                    )}
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <Checkbox
+                      id="terminos"
+                      checked={values.terminos}
+                      onCheckedChange={(checked) =>
+                        setFieldValue("terminos", !!checked)
+                      }
+                      className="w-5 h-5 border border-gray-400 rounded checked:bg-blue-500"
+                    />
+                    <Label htmlFor="terminos" className="select-none">
+                      Aceptar términos y condiciones
+                    </Label>
+
+                    <ErrorMessage
+                      name="terminos"
+                      component="span"
+                      className="text-red-500 text-sm"
+                    />
+                  </div>
+
+                  <Button
+                    type="submit"
+                    style={{ display: "block", marginTop: 20 }}
+                  >
+                    Enviar
+                  </Button>
+
+                  <hr />
+                  <pre>{JSON.stringify(values, null, 2)}</pre>
+                </Form>
+              )}
+            </Formik>
+          </CardContent>
+        </Card>
+      </div>
+    </>
   );
 };
