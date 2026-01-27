@@ -1,4 +1,4 @@
-import { FileText, Home, Menu, Table } from "lucide-react";
+import { FileText, Home, Menu, Table,Activity } from "lucide-react";
 import { useState } from "react";
 import { NavLink } from "react-router";
 
@@ -124,6 +124,30 @@ export const SimpleMenubar = () => {
             </NavLink>
           </div>
         </div>
+
+        
+        {/* TanStack */}
+        <div>
+          <h3 className="text-gray-400 uppercase text-xs mb-2">TanStack</h3>.
+          <div className="flex flex-col gap-1">
+            <NavLink
+              to="/tanstack/pokemon-list"
+              className={({ isActive }) =>
+                `p-2 rounded hover:bg-gray-700 transition-colors duration-150 ${
+                  isActive
+                    ? "bg-gray-700 font-semibold border-l-4 border-blue-500"
+                    : ""
+                }`
+              }
+            >
+              <div className="flex gap-1">
+                <Activity className="w-5 h-5" />
+                {!collapsed && "Pokemon"}
+              </div>
+            </NavLink>
+          </div>
+        </div>
+
       </nav>
     </aside>
    </>

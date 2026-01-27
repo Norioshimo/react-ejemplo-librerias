@@ -1,24 +1,26 @@
 import { createHashRouter, Navigate } from "react-router-dom";
-import { FormikForm, Home, ReactHookForm, SimpleTablePage, YupForm, ZodForm } from "./pages";
-import { AdminLayout } from "./layouts/adminLayout";
+import {
+  FormikForm,
+  Home,
+  PokemonListPage,
+  ReactHookForm,
+  SimpleTablePage,
+  YupForm,
+  ZodForm,
+} from "./pages";
+import { AdminLayout } from "./layouts/AdminLayout";
 
 export const appRouter = createHashRouter([
   {
     path: "/",
-    element:(
-      <AdminLayout/>
-    ),
-    children:[
-      {path:"home",element: <Home />}
-    ]
+    element: <AdminLayout />,
+    children: [{ path: "home", element: <Home /> }],
   },
 
   // Rutas para los formularios
   {
     path: "/formulario",
-    element:(
-      <AdminLayout/>
-    ),
+    element: <AdminLayout />,
     children: [
       { path: "formik-form", element: <FormikForm /> },
       { path: "react-hook-form", element: <ReactHookForm /> },
@@ -29,13 +31,16 @@ export const appRouter = createHashRouter([
 
   // Data table
   {
-    path:"datatable",
-    element:(
-      <AdminLayout/>
-    ),
-    children:[
-      {path:"simple-table",element:<SimpleTablePage/>}
-    ]
+    path: "datatable",
+    element: <AdminLayout />,
+    children: [{ path: "simple-table", element: <SimpleTablePage /> }],
+  },
+
+  // TanStack
+  {
+    path: "tanstack",
+    element: <AdminLayout />,
+    children: [{ path: "pokemon-list", element: <PokemonListPage /> }],
   },
 
   // Ruta no encontrada (404)
