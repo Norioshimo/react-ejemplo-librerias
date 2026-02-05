@@ -2,7 +2,7 @@ import type { ColumnDef } from "@tanstack/react-table";
 import dayjs from "dayjs";
 
 import data from "../mocks/MOCK_DATA.json"; 
-import { SimpleTable, startsWithFilter } from "../components/SimpleTable";
+import { SimpleTable } from "../components/SimpleTable";
 
 interface SimpleTableProps {
   id: number;

@@ -1,6 +1,6 @@
 import { apiPokemon } from "@/api/api";
 import { sleep } from "@/helpers/sleep ";
-import type { PokemonInterface } from "@/interfaces";
+import type { PokemonDetail, PokemonInterface } from "@/interfaces";
 
 
 export const getPokemosActions = async (): Promise<PokemonInterface> => {
@@ -14,7 +14,7 @@ export const getPokemosActions = async (): Promise<PokemonInterface> => {
         const resultsWithImages = await Promise.all(
             data.results.map(async (d) => {
 
-                const { data } = await apiPokemon.get<PokemonInterface>(`${d.url}`);
+                const { data } = await apiPokemon.get<PokemonDetail>(`${d.url}`);
 
                 //console.log(data.sprites.other.dream_world.front_default)
 
